@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sell Land - LandHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .sell-container {
+            max-width: 550px;
+            margin: 35px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        .sell-container h2 {
+            text-align: center;
+            color: #174c35;
+            margin-bottom: 20px;
+        }
+
+        .sell-container input,
+        .sell-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .sell-container button {
+            width: 100%;
+            padding: 14px;
+            background: #174c35;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LandHub</h1>
+    <p>Sell Your Land Easily</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="buy-land.html">Buy Land</a>
+    <a href="sell-land.html">Sell Land</a>
+    <a href="login.html">Login</a>
+</nav>
+
+<div class="sell-container">
+    <h2>Post Your Land Details</h2>
+
+    <form id="landForm">
+
+        <input type="text" id="owner"
+               placeholder="Owner Name" required>
+
+        <input type="tel" id="phone"
+               placeholder="Mobile Number"
+               pattern="[0-9]{10}" required>
+
+        <input type="text" id="location"
+               placeholder="Land Location" required>
+
+        <input type="number" id="area"
+               placeholder="Land Area (Sq.ft)" min="1" required>
+
+        <input type="number" id="price"
+               placeholder="Expected Price (₹)" min="1" required>
+
+        <textarea id="description"
+                  placeholder="Land Description"
+                  required></textarea>
+
+        <label>Upload Land Photo:</label>
+        <input type="file" id="photo"
+               accept="image/*" required>
+
+        <button type="submit">Submit Land Details</button>
+
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<footer>
+    <p>© 2026 LandHub. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("landForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const owner = document.getElementById("owner").value;
+    const location = document.getElementById("location").value;
+
+    document.getElementById("message").innerText =
+        "Thank you " + owner +
+        "! Your land details for " + location +
+        " have been submitted in this demo.";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
