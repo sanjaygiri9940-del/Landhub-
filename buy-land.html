@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buy Land - LandHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-title {
+            text-align: center;
+            padding: 35px 15px;
+            background: #e5f1e9;
+            color: #174c35;
+        }
+
+        .search-box {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .search-box input {
+            padding: 12px;
+            width: 80%;
+            max-width: 400px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .land-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .land-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px #ccc;
+            padding-bottom: 20px;
+        }
+
+        .land-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .land-card h3,
+        .land-card p {
+            padding: 8px 15px;
+        }
+
+        .price {
+            color: #174c35;
+            font-weight: bold;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            margin: 10px 15px;
+            background: #174c35;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LandHub</h1>
+    <p>Find Your Perfect Land</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="buy-land.html">Buy Land</a>
+    <a href="sell-land.html">Sell Land</a>
+    <a href="login.html">Login</a>
+</nav>
+
+<section class="page-title">
+    <h2>Available Lands for Sale</h2>
+    <p>Find your dream property with LandHub</p>
+</section>
+
+<div class="search-box">
+    <input type="text"
+           id="search"
+           placeholder="Search by location..."
+           onkeyup="searchLand()">
+</div>
+
+<section class="land-container" id="landList">
+
+    <div class="land-card">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"
+             alt="Green land">
+        <h3>Green Garden Plot</h3>
+        <p>Location: Madurai</p>
+        <p>Area: 1200 Sq.ft</p>
+        <p class="price">Price: ₹15,00,000</p>
+        <a href="contact.html" class="contact-btn">Contact Owner</a>
+    </div>
+
+    <div class="land-card">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"
+             alt="Land plot">
+        <h3>Residential Plot</h3>
+        <p>Location: Trichy</p>
+        <p>Area: 1500 Sq.ft</p>
+        <p class="price">Price: ₹20,00,000</p>
+        <a href="contact.html" class="contact-btn">Contact Owner</a>
+    </div>
+
+    <div class="land-card">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"
+             alt="Open land">
+        <h3>Farm Land</h3>
+        <p>Location: Thanjavur</p>
+        <p>Area: 1 Acre</p>
+        <p class="price">Price: ₹25,00,000</p>
+        <a href="contact.html" class="contact-btn">Contact Owner</a>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 LandHub. All Rights Reserved.</p>
+</footer>
+
+<script>
+function searchLand() {
+    let input = document.getElementById("search")
+        .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".land-card");
+
+    cards.forEach(function(card) {
+        let location = card.innerText.toLowerCase();
+
+        card.style.display =
+            location.includes(input) ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
