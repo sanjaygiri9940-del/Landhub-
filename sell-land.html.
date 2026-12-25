@@ -1,194 +1,118 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Sell Land - LandHub</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f4f7f4;
-        }
-
-        header {
-            background: #174c35;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-
-        nav {
-            background: #222;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 10px;
-        }
-
-        .form-container {
-            max-width: 600px;
-            margin: 35px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px #ccc;
-        }
-
-        h2 {
-            text-align: center;
-            color: #174c35;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 12px;
-            margin-top: 7px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box;
-        }
-
-        button {
-            width: 100%;
-            margin-top: 20px;
-            padding: 14px;
-            background: #174c35;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        #message {
-            text-align: center;
-            color: green;
-            margin-top: 15px;
-        }
-
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell Land - LandHub</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
+  <header>
     <h1>LandHub</h1>
-    <p>Sell Your Land Online</p>
-</header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="buy-land.html">Buy Land</a>
+      <a href="sell-land.html">Sell Land</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </header>
 
-<nav>
-    <a href="index.html">Home</a>
-    <a href="buy-land.html">Buy Land</a>
-    <a href="sell-land.html">Sell Land</a>
-    <a href="login.html">Login</a>
-    <a href="contact.html">Contact</a>
-</nav>
-
-<div class="form-container">
-
-    <h2>Land Registration Form</h2>
+  <main class="sell-container">
+    <h2>Sell Your Land</h2>
+    <p>Enter your property details below.</p>
 
     <form id="sellForm">
+      <label>Land Title</label>
+      <input type="text" id="title" placeholder="Example: Residential Plot" required>
 
-        <label>Owner Name</label>
-        <input type="text" id="owner"
-               placeholder="Enter owner name" required>
+      <label>Location</label>
+      <input type="text" id="location" placeholder="Enter district or city" required>
 
-        <label>Mobile Number</label>
-        <input type="tel" id="mobile"
-               pattern="[0-9]{10}"
-               placeholder="Enter 10 digit mobile number"
-               required>
+      <label>Area</label>
+      <input type="text" id="area" placeholder="Example: 1200 Sq.ft" required>
 
-        <label>Email Address</label>
-        <input type="email" id="email"
-               placeholder="Enter email" required>
+      <label>Price (₹)</label>
+      <input type="number" id="price" min="1" placeholder="Enter price" required>
 
-        <label>Land Type</label>
-        <select id="landType" required>
-            <option value="">Select Land Type</option>
-            <option>Residential</option>
-            <option>Agricultural</option>
-            <option>Commercial</option>
-            <option>Industrial</option>
-        </select>
+      <label>Land Type</label>
+      <select id="landType" required>
+        <option value="">Select land type</option>
+        <option value="Residential">Residential</option>
+        <option value="Agricultural">Agricultural</option>
+        <option value="Commercial">Commercial</option>
+      </select>
 
-        <label>District</label>
-        <select id="district" required>
-            <option value="">Select District</option>
-            <option>Madurai</option>
-            <option>Trichy</option>
-            <option>Chennai</option>
-            <option>Coimbatore</option>
-            <option>Thanjavur</option>
-            <option>Salem</option>
-            <option>Dindigul</option>
-        </select>
+      <label>Description</label>
+      <textarea id="description" placeholder="Describe your land"></textarea>
 
-        <label>Full Land Address</label>
-        <textarea id="address" rows="3"
-                  placeholder="Enter land address"
-                  required></textarea>
-
-        <label>Land Area (Sq.ft)</label>
-        <input type="number" id="area"
-               min="1" placeholder="Enter land area"
-               required>
-
-        <label>Expected Price (₹)</label>
-        <input type="number" id="price"
-               min="1" placeholder="Enter land price"
-               required>
-
-        <label>Upload Land Photo</label>
-        <input type="file" id="photo"
-               accept="image/*">
-
-        <button type="submit">
-            Submit Land Details
-        </button>
-
+      <button type="submit" id="submitBtn">Submit Property</button>
     </form>
 
     <p id="message"></p>
+  </main>
 
-</div>
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+    import { onAuthStateChanged }
+      from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+    import { collection, addDoc, serverTimestamp }
+      from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-<footer>
-    <p>© 2026 LandHub. All Rights Reserved.</p>
-</footer>
+    const form = document.getElementById("sellForm");
+    const message = document.getElementById("message");
+    const submitBtn = document.getElementById("submitBtn");
 
-<script>
-document.getElementById("sellForm")
-.addEventListener("submit", function(event) {
+    let currentUser = null;
 
-    event.preventDefault();
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
 
-    document.getElementById("message").innerText =
-        "Thank you! Your land details have been submitted in this demo.";
+      if (!user) {
+        message.textContent = "Please log in before submitting a property.";
+        submitBtn.disabled = true;
+      } else {
+        submitBtn.disabled = false;
+      }
+    });
 
-    this.reset();
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-});
-</script>
+      if (!currentUser) {
+        message.textContent = "Please log in first.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      message.textContent = "Saving property...";
+
+      try {
+        await addDoc(collection(db, "properties"), {
+          title: document.getElementById("title").value.trim(),
+          location: document.getElementById("location").value.trim(),
+          area: document.getElementById("area").value.trim(),
+          price: Number(document.getElementById("price").value),
+          landType: document.getElementById("landType").value,
+          description: document.getElementById("description").value.trim(),
+          userId: currentUser.uid,
+          userEmail: currentUser.email,
+          createdAt: serverTimestamp()
+        });
+
+        message.textContent = "Property submitted successfully!";
+        form.reset();
+
+      } catch (error) {
+        console.error(error);
+        message.textContent = "Error: " + error.message;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
 
 </body>
 </html>
+     
