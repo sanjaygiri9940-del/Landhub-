@@ -4,42 +4,85 @@
 <head>
     <title>Sell Land - LandHub</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
 
     <style>
-        .sell-container {
-            max-width: 550px;
-            margin: 35px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px #ccc;
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f7f4;
         }
 
-        .sell-container h2 {
+        header {
+            background: #174c35;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background: #222;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 35px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        h2 {
             text-align: center;
             color: #174c35;
-            margin-bottom: 20px;
         }
 
-        .sell-container input,
-        .sell-container textarea {
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
             width: 100%;
             padding: 12px;
-            margin: 10px 0;
+            margin-top: 7px;
             border: 1px solid #ccc;
             border-radius: 5px;
             box-sizing: border-box;
         }
 
-        .sell-container button {
+        button {
             width: 100%;
+            margin-top: 20px;
             padding: 14px;
             background: #174c35;
             color: white;
             border: none;
             border-radius: 5px;
             font-size: 16px;
+            cursor: pointer;
+        }
+
+        #message {
+            text-align: center;
+            color: green;
+            margin-top: 15px;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
         }
     </style>
 </head>
@@ -48,7 +91,7 @@
 
 <header>
     <h1>LandHub</h1>
-    <p>Sell Your Land Easily</p>
+    <p>Sell Your Land Online</p>
 </header>
 
 <nav>
@@ -56,42 +99,77 @@
     <a href="buy-land.html">Buy Land</a>
     <a href="sell-land.html">Sell Land</a>
     <a href="login.html">Login</a>
+    <a href="contact.html">Contact</a>
 </nav>
 
-<div class="sell-container">
-    <h2>Post Your Land Details</h2>
+<div class="form-container">
 
-    <form id="landForm">
+    <h2>Land Registration Form</h2>
 
+    <form id="sellForm">
+
+        <label>Owner Name</label>
         <input type="text" id="owner"
-               placeholder="Owner Name" required>
+               placeholder="Enter owner name" required>
 
-        <input type="tel" id="phone"
-               placeholder="Mobile Number"
-               pattern="[0-9]{10}" required>
+        <label>Mobile Number</label>
+        <input type="tel" id="mobile"
+               pattern="[0-9]{10}"
+               placeholder="Enter 10 digit mobile number"
+               required>
 
-        <input type="text" id="location"
-               placeholder="Land Location" required>
+        <label>Email Address</label>
+        <input type="email" id="email"
+               placeholder="Enter email" required>
 
-        <input type="number" id="area"
-               placeholder="Land Area (Sq.ft)" min="1" required>
+        <label>Land Type</label>
+        <select id="landType" required>
+            <option value="">Select Land Type</option>
+            <option>Residential</option>
+            <option>Agricultural</option>
+            <option>Commercial</option>
+            <option>Industrial</option>
+        </select>
 
-        <input type="number" id="price"
-               placeholder="Expected Price (₹)" min="1" required>
+        <label>District</label>
+        <select id="district" required>
+            <option value="">Select District</option>
+            <option>Madurai</option>
+            <option>Trichy</option>
+            <option>Chennai</option>
+            <option>Coimbatore</option>
+            <option>Thanjavur</option>
+            <option>Salem</option>
+            <option>Dindigul</option>
+        </select>
 
-        <textarea id="description"
-                  placeholder="Land Description"
+        <label>Full Land Address</label>
+        <textarea id="address" rows="3"
+                  placeholder="Enter land address"
                   required></textarea>
 
-        <label>Upload Land Photo:</label>
-        <input type="file" id="photo"
-               accept="image/*" required>
+        <label>Land Area (Sq.ft)</label>
+        <input type="number" id="area"
+               min="1" placeholder="Enter land area"
+               required>
 
-        <button type="submit">Submit Land Details</button>
+        <label>Expected Price (₹)</label>
+        <input type="number" id="price"
+               min="1" placeholder="Enter land price"
+               required>
+
+        <label>Upload Land Photo</label>
+        <input type="file" id="photo"
+               accept="image/*">
+
+        <button type="submit">
+            Submit Land Details
+        </button>
 
     </form>
 
     <p id="message"></p>
+
 </div>
 
 <footer>
@@ -99,20 +177,16 @@
 </footer>
 
 <script>
-document.getElementById("landForm")
+document.getElementById("sellForm")
 .addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const owner = document.getElementById("owner").value;
-    const location = document.getElementById("location").value;
-
     document.getElementById("message").innerText =
-        "Thank you " + owner +
-        "! Your land details for " + location +
-        " have been submitted in this demo.";
+        "Thank you! Your land details have been submitted in this demo.";
 
     this.reset();
+
 });
 </script>
 
