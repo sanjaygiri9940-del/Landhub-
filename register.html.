@@ -1,38 +1,45 @@
+<script type="module">
+import { auth } from "./firebase.js";
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>LandHub - Register</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+import {
+    createUserWithEmailAndPassword,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-    <h1>LandHub</h1>
-    <h2>Create Your Account</h2>
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
 
-    <form id="registerForm">
-        <input type="text" id="name"
-               placeholder="Full Name" required><br><br>
+    event.preventDefault();
 
-        <input type="email" id="email"
-               placeholder="Email Address" required><br><br>
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
 
-        <input type="password" id="password"
-               placeholder="Create Password"
-               minlength="6" required><br><br>
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
 
-        <input type="password" id="confirmPassword"
-               placeholder="Confirm Password"
-               minlength="6" required><br><br>
+    try {
+        const result = await createUserWithEmailAndPassword(
+            auth, email, password
+        );
 
-        <button type="submit">Register</button>
-    </form>
+        await updateProfile(result.user, {
+            displayName: name
+        });
 
-    <p>Already have an account?
-        <a href="login.html">Login here</a>
-    </p>
+        alert("Registration successful!");
+        window.location.href = "login.html";
 
-    <script>
+    } catch (error) {
+        alert(error.message);
+    }
+});
+</script>
+
         document.getElementById("registerForm")
         .addEventListener("submit", function(event) {
             event.preventDefault();
