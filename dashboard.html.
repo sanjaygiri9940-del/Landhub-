@@ -2,47 +2,118 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>LandHub - Dashboard</title>
+    <title>LandHub Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f3;
+            text-align: center;
+            margin: 0;
+        }
+
+        header {
+            background: #176b3a;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        a {
+            display: inline-block;
+            background: #176b3a;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #c62828;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
 
+<header>
     <h1>LandHub</h1>
-    <h2>User Dashboard</h2>
+    <p>Online Land Buying & Selling System</p>
+</header>
 
-    <h3 id="welcome">Welcome!</h3>
+<div class="container">
+    <h2 id="welcome">Welcome!</h2>
+    <p>Manage your land activities here.</p>
 
-    <div>
-        <p><a href="buy-land.html">Buy Land</a></p>
-        <p><a href="sell-land.html">Sell Land</a></p>
-        <p><a href="contact.html">Contact Us</a></p>
+    <div class="cards">
+        <div class="card">
+            <h3>Buy Land</h3>
+            <p>Explore available properties.</p>
+            <a href="buy-land.html">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>Sell Land</h3>
+            <p>Register your land details.</p>
+            <a href="sell-land.html">Sell Now</a>
+        </div>
+
+        <div class="card">
+            <h3>Contact Us</h3>
+            <p>Get help from our team.</p>
+            <a href="contact.html">Contact</a>
+        </div>
     </div>
 
+    <br><br>
     <button id="logoutBtn">Logout</button>
+</div>
 
-    <script type="module">
-        import { auth } from "./firebase.js";
+<script type="module">
+    import { auth } from "./firebase.js";
 
-        import {
-            onAuthStateChanged,
-            signOut
-        } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-        onAuthStateChanged(auth, function(user) {
-            if (user) {
-                document.getElementById("welcome").textContent =
-                    "Welcome, " + (user.displayName || user.email);
-            } else {
-                window.location.href = "login.html";
-            }
-        });
-
-        document.getElementById("logoutBtn")
-        .addEventListener("click", async function() {
-            await signOut(auth);
+    onAuthStateChanged(auth, function(user) {
+        if (user) {
+            document.getElementById("welcome").textContent =
+                "Welcome, " + (user.displayName || user.email);
+        } else {
             window.location.href = "login.html";
-        });
-    </script>
+        }
+    });
+
+    document.getElementById("logoutBtn")
+    .addEventListener("click", async function() {
+        await signOut(auth);
+        window.location.href = "login.html";
+    });
+</script>
 
 </body>
 </html>
