@@ -90,8 +90,8 @@ footer {
 
 /* Featured property images */
 .property-card img {
-    width: 100%;
-    height: 130px;
+    width: 10%;
+    height: 10px;
     object-fit: cover;
     border-radius: 8px;
     display: block;
