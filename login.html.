@@ -2,165 +2,60 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Login - LandHub</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LandHub - Login</title>
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        .login-container {
-            max-width: 400px;
-            margin: 50px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px #ccc;
-        }
-
-        .login-container h2 {
-            text-align: center;
-            color: #174c35;
-            margin-bottom: 20px;
-        }
-
-        .login-container input {
-            width: 100%;
-            padding: 13px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box;
-        }
-
-        .login-container button {
-            width: 100%;
-            padding: 13px;
-            background: #174c35;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-
-        .login-container p {
-            text-align: center;
-            margin-top: 15px;
-        }
-    </style>
 </head>
-
 <body>
 
-<header>
     <h1>LandHub</h1>
-    <p>Welcome to LandHub</p>
-</header>
-
-<nav>
-    <a href="index.html">Home</a>
-    <a href="buy-land.html">Buy Land</a>
-    <a href="sell-land.html">Sell Land</a>
-    <a href="login.html">Login</a>
-</nav>
-
-<div class="login-container">
-
-    <h2>Create Account / Login</h2>
+    <h2>User Login</h2>
 
     <form id="loginForm">
-
-        <input type="text" id="username"
-               placeholder="Your Name" required>
-
         <input type="email" id="email"
                placeholder="Email Address" required>
+        <br><br>
 
         <input type="password" id="password"
-               placeholder="Password"
-               minlength="8" required>
+               placeholder="Password" required>
+        <br><br>
 
-        <button type="submit">Login / Register</button>
-
-    </form>
-    
-<!DOCTYPE html>
-<html>
-<head>
-    <title>LandHub - Register</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <h1>LandHub</h1>
-    <h2>Create Your Account</h2>
-
-    <form id="registerForm">
-        <input type="text" id="name"
-               placeholder="Full Name" required><br><br>
-
-        <input type="email" id="email"
-               placeholder="Email Address" required><br><br>
-
-        <input type="password" id="password"
-               placeholder="Create Password"
-               minlength="6" required><br><br>
-
-        <input type="password" id="confirmPassword"
-               placeholder="Confirm Password"
-               minlength="6" required><br><br>
-
-        <button type="submit">Register</button>
+        <button type="submit">Login</button>
     </form>
 
-    <p>Already have an account?
-        <a href="login.html">Login here</a>
+    <p>Don't have an account?
+        <a href="register.html">Register here</a>
     </p>
 
-    <script>
-        document.getElementById("registerForm")
-        .addEventListener("submit", function(event) {
+    <script type="module">
+        import { auth } from "./firebase.js";
+
+        import {
+            signInWithEmailAndPassword
+        } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+        document.getElementById("loginForm")
+        .addEventListener("submit", async function(event) {
             event.preventDefault();
+
+            const email =
+                document.getElementById("email").value;
 
             const password =
                 document.getElementById("password").value;
 
-            const confirmPassword =
-                document.getElementById("confirmPassword").value;
+            try {
+                await signInWithEmailAndPassword(
+                    auth, email, password
+                );
 
-            if (password !== confirmPassword) {
-                alert("Passwords do not match!");
-                return;
+                alert("Login successful!");
+                window.location.href = "index.html";
+
+            } catch (error) {
+                alert("Login failed: " + error.message);
             }
-
-            alert("Registration page is working!");
         });
     </script>
-
-</body>
-</html>
-
-
-    <p id="message"></p>
-
-</div>
-
-<footer>
-    <p>© 2026 LandHub. All Rights Reserved.</p>
-</footer>
-
-<script>
-document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    let name = document.getElementById("username").value;
-
-    document.getElementById("message").innerText =
-        "Welcome to LandHub, " + name + "!";
-
-    this.reset();
-});
-</script>
 
 </body>
 </html>
