@@ -88,11 +88,4 @@ footer {
     padding: 20px;
 }
 
-/* Featured property images */
-.property-card img {
-    width: 10%;
-    height: 10px;
-    object-fit: cover;
-    border-radius: 8px;
-    display: block;
-}
+
