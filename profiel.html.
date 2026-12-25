@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LandHub - My Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>LandHub</h1>
+    <h2>My Account</h2>
+
+    <p><strong>Name:</strong> <span id="name">Loading...</span></p>
+    <p><strong>Email:</strong> <span id="email">Loading...</span></p>
+
+    <p><a href="dashboard.html">Back to Dashboard</a></p>
+
+    <button id="logoutBtn">Logout</button>
+
+    <script type="module">
+        import { auth } from "./firebase.js";
+
+        import {
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+        onAuthStateChanged(auth, function(user) {
+            if (user) {
+                document.getElementById("name").textContent =
+                    user.displayName || "Not provided";
+
+                document.getElementById("email").textContent =
+                    user.email;
+            } else {
+                window.location.href = "login.html";
+            }
+        });
+
+        document.getElementById("logoutBtn")
+        .addEventListener("click", async function() {
+            await signOut(auth);
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+</html>
